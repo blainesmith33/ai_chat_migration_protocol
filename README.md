@@ -8,40 +8,49 @@ ACMP is a knowledge migration and transformation system.
 
 ACMP migrates knowledge, not conversations.
 
-Its purpose is to ingest AI conversations and other knowledge sources,
-preserve original material, extract meaningful knowledge, verify
-information, and produce structured knowledge packages for migration and
-retrieval-augmented generation (RAG) systems.
+It accepts externally authorized knowledge-bearing sources, preserves source
+material, extracts reviewable knowledge, records verification and human
+decisions, and produces independently requested consumer packages with
+traceable limitations.
 
-## Purpose
+## Authority and Scope
 
-Knowledge accumulated in AI conversations and other source systems is often
-difficult to move, verify, trace, or reuse. ACMP defines a protocol and a
-modular system boundary for transforming that material into governed,
-traceable migration outputs without treating a transcript as the final unit
-of knowledge.
+Source authorization comes from the user, organization, or applicable
+governance policy. ACMP records the authorization context available to it; it
+does not grant authorization or make source claims authoritative.
 
-ACMP is responsible for the migration path from preserved source material to
-reviewable knowledge packages. It does not make AI-generated statements
-authoritative, replace human judgment, or define the governance model of a
-downstream knowledge platform.
+ACMP records all known inputs, transformations, versions, verification
+activity, human decisions, and package-selection context. Missing or uncertain
+lineage remains visible. ACMP never claims provenance beyond the available
+evidence.
 
 ## Design Principles
 
-1. **Preserve before transforming.** Original source material remains
-   available and identifiable.
-2. **Migrate knowledge, not interface history.** Conversations are inputs;
-   meaningful, structured knowledge is the migration objective.
+1. **Preserve source immutably.** Corrections and replacements create linked
+   artifacts or versions; they do not rewrite retained source content.
+2. **Migrate knowledge, not interface history.** Conversations are possible
+   inputs; structured, reviewable knowledge is the migration objective.
 3. **Humans retain authority.** Automated extraction and scoring inform
    review but do not grant approval.
-4. **Trace every result.** Knowledge outputs retain lineage to source
-   artifacts, extraction activity, verification, and packaging.
-5. **Remain platform-independent.** Source adapters and package formats are
-   separated from any single AI provider or target system.
-6. **Prefer deterministic evidence.** Hashes, manifests, versioned rules, and
-   explicit states make migrations auditable and repeatable.
-7. **Define architecture before implementation.** Protocol boundaries and
-   decisions are documented before code or schemas are introduced.
+4. **Expose evidence limits.** Conflicts, exclusions, missing lineage, and
+   uncertainty remain traceable.
+5. **Keep boundaries explicit.** Packaging defines consumer-package semantics;
+   Automation may coordinate Packaging but does not own those semantics.
+6. **Remain platform-independent.** Sources and consumers use adapters; no
+   named integration is a Protocol dependency without separate approval.
+7. **Gate implementation on approved contracts.** Conceptual descriptions,
+   draft schemas, and approved normative schemas remain distinguishable.
+
+## Repository Domains and Runtime Capabilities
+
+Protocol and Roadmap are specification and repository domains, not runtime
+processing components. Protocol defines shared normative contracts and
+cross-subsystem invariants. Roadmap records sequencing and future work.
+
+The runtime capability boundaries are Ingestion, Extraction, Verification,
+Knowledge, Reference, Automation, and Packaging. Subsystem-specific fields,
+states, transitions, validation, and processing remain in their respective
+specifications.
 
 ## Repository Purpose
 
@@ -55,34 +64,33 @@ src/           Future implementation source
 tests/         Future verification and conformance tests
 storage/       Future local-first storage workspace
 configs/       Future non-secret configuration
-scripts/       Future repository and migration tools
+scripts/       Documentation generation and future repository tools
 migrations/    Future ACMP storage or protocol migrations
 ```
 
-No implementation or schema is established by this initial bootstrap.
+The accepted architecture baseline is documented, but implementation and the
+Data Schema Specification are not complete.
 
 ## Documentation Index
 
+- [Documentation index](docs/README.md)
 - [System Architecture](docs/architecture/ACMP_System_Architecture.md)
 - [Technical Architecture](docs/architecture/ACMP_Technical_Architecture.md)
 - [Protocol](docs/specifications/01_protocol.md)
 - [Ingestion](docs/specifications/02_ingestion.md)
 - [Extraction](docs/specifications/03_extraction.md)
 - [Verification](docs/specifications/04_verification.md)
-- [Knowledge Model Placeholder](docs/specifications/05_knowledge_model.md)
-- [Automation Placeholder](docs/specifications/06_automation.md)
-- [Reference Placeholder](docs/specifications/07_reference.md)
+- [Knowledge Model](docs/specifications/05_knowledge_model.md)
+- [Automation](docs/specifications/06_automation.md)
+- [Reference](docs/specifications/07_reference.md)
 - [Roadmap](docs/specifications/08_roadmap.md)
-- [ADR-0001: Repository Structure](docs/architecture/decisions/ADR-0001-repository-structure.md)
+- [Packaging](docs/specifications/packaging.md)
+- [Architecture decisions](docs/README.md#architecture-decisions)
 
 ## Current Development Status
 
-**Architecture defined. Implementation not yet started.**
+**Architecture decision baseline accepted. Implementation and normative data
+schemas are not yet established.**
 
-Version `0.1.0` establishes the initial documentation foundation. The
-Knowledge Model, reference model, automation design, concrete schemas,
-technology choices, and implementation remain future work.
-
-Knowledge Governance Infrastructure (KGI) is a separate system requiring a
-later evidence-based comparison. This bootstrap does not merge ACMP and KGI
-concepts or assign responsibilities between them.
+Version `0.1.0` remains the repository version because no approved versioning
+rule requires a change for this documentation baseline.

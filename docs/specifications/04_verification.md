@@ -2,79 +2,63 @@
 
 ## Status
 
-Initial conceptual specification. Final state names, transition rules,
-evidence schemas, and reviewer permissions remain future design work.
+Authoritative conceptual boundary. Final fields, state names, transitions,
+validation rules, and reviewer permissions remain future approved work.
 
-## Verification Mission
+## Mission
 
-Verification evaluates Knowledge Candidates against source material,
-supporting evidence, conflicts, and human judgment before knowledge is
-eligible for migration packaging.
+Verification evaluates Knowledge Candidates against available source material,
+evidence, conflicts, uncertainty, and human judgment. It records activity and
+decisions without claiming certainty beyond evidence.
 
-## Verification Lifecycle
+## Verification Records
 
-The conceptual lifecycle is:
+A Verification Record documents evaluation and human decisions concerning one
+or more Knowledge Candidates. It records known inputs, evidence references,
+activity and versions, conflicts, uncertainty, limitations, decision authority,
+scope, and historical relationships when available.
 
-1. candidate enters verification;
-2. source lineage and extraction context are inspected;
-3. evidence is associated and evaluated;
-4. conflicts, uncertainty, and missing context are recorded;
-5. an authorized human records a decision;
-6. later evidence may trigger re-review or supersession without erasing
-   history.
+Evidence presence, automated scoring, or a completed workflow does not itself
+constitute approval.
 
-## Evidence Tracking
+## Knowledge Semantics
 
-Evidence records should identify:
+ACMP does not currently define a separate persistent “Verified Knowledge”
+object. “Verified Knowledge” is a conceptual verified state unless a later
+approved schema decision establishes a distinct object.
 
-- the candidate being evaluated;
-- source artifact or external evidence reference;
-- the claim or aspect supported, contradicted, or contextualized;
-- provenance and acquisition context;
-- reviewer or automated process that associated the evidence;
-- limitations, access constraints, and relevant timestamps.
+An eligible candidate may create or update a Knowledge Object. The relevant
+Verification Record remains distinct and traceable; eligibility does not erase
+the candidate, evidence, uncertainty, or decision history.
 
-Evidence presence does not itself imply approval.
+## Human Decision Boundary
 
-## Approval States
+Only an authorized human may record a human approval decision for its stated
+scope. Automation may collect evidence, identify conflict, recommend routing,
+or present a decision interface. It may not impersonate a reviewer or convert
+confidence into approval.
 
-The initial protocol requires conceptual states that distinguish at least:
+Applicable external governance may require additional review. ACMP records the
+known authority and limitation context but does not create that authority.
 
-- **Pending:** not yet reviewed;
-- **In Review:** actively being evaluated;
-- **Needs Clarification:** insufficient context or unresolved questions;
-- **Approved:** accepted by an authorized human for the stated scope;
-- **Rejected:** not accepted for migration;
-- **Superseded:** replaced by a later reviewed result while history remains.
+## Conflict and Uncertainty
 
-These labels are provisional protocol vocabulary, not a finalized enum or
-database schema. Approval scope and authority must be recorded.
+Conflicting candidates or evidence remain visible with their known provenance,
+context, decision, rationale, scope, and date. Missing evidence and unresolved
+uncertainty remain explicit. A later decision may supersede an earlier outcome
+without silently rewriting history.
 
-## Human Review Boundaries
+## Provenance and Reference
 
-Only an authorized human may grant approval. Automation may collect evidence,
-identify conflict, recommend routing, or prepare a decision interface. It may
-not impersonate a reviewer or transform confidence into approval.
+Verification records provenance created by its evaluation and decision
+operations. Reference owns durable identifiers, resolvable citations,
+cross-object lineage, and historical relationships; it may index or normalize
+Verification provenance but cannot silently replace it.
 
-High-risk or sensitive knowledge may require additional reviewers or a target
-system's governance process. Those policies remain outside this initial
-specification.
+## Handoff Boundary
 
-## Conflict Handling
-
-Conflicting candidates or evidence must remain visible. The verification
-record should preserve:
-
-- the competing statements;
-- evidence and lineage for each;
-- whether the conflict is factual, temporal, contextual, or unresolved;
-- the human decision and rationale, if one is made;
-- the scope and date of that decision.
-
-A package must not present unresolved conflict as settled knowledge without
-an explicit policy and disclosure.
-
-## Verification Boundary
-
-Verification records evidence and authority. It does not define the final
-Knowledge Model, downstream governance, or consumer behavior.
+Verification ends with recorded evaluation and human decision context.
+Knowledge determines creation or update behavior for eligible Knowledge
+Objects. Packaging applies its own selection and approval boundaries. Detailed
+states, transitions, validation, and processing remain in future approved
+Verification contracts and schemas.

@@ -1,32 +1,61 @@
-# ACMP Reference Subsystem
+# ACMP Reference Specification
 
 ## Status
 
-Placeholder. Reference architecture and schemas are not finalized in version
-`0.1.0`.
+Authoritative conceptual boundary. Identifier syntax, persistence, resolution,
+validation, and serialized schemas remain future approved work.
 
 ## Purpose
 
-The future Reference subsystem will maintain durable traceability between
-source material, derived knowledge, evidence, verification, and generated
-packages.
+Reference provides durable identity, resolvable citations, cross-object lineage
+links, and historical relationships across ACMP.
 
-## Anticipated Scope
+## Ownership Boundary
 
-Future design may address:
+Originating subsystems record provenance created by their operations. Reference
+owns:
 
-- lineage tracking across every transformation;
-- references to source artifacts and exact source regions;
-- links between candidates, evidence, verification, and knowledge;
-- package manifests and target handoff references;
-- identity across reprocessing, deduplication, and supersession;
-- integrity evidence for referenced material.
+- durable identifiers for shared objects;
+- resolvable citations to source regions and related evidence;
+- cross-object lineage links;
+- relationships across correction, replacement, versioning, exclusion,
+  supersession, reprocessing, selection, and handoff history.
+
+Reference may index or normalize originating provenance for resolution and
+cross-object use. It cannot silently replace the originating record, invent
+missing lineage, or turn uncertain provenance into a stronger claim.
+
+Protocol defines consistency requirements between originating provenance and
+Reference. Subsystem-specific provenance fields, states, validation, and
+processing remain in their originating specifications.
+
+## Lineage Transparency
+
+Reference supports recording all known inputs, transformations, versions,
+verification activity, human decisions, and package-selection context. Missing,
+inaccessible, deleted-under-policy, or uncertain lineage remains explicitly
+visible within the metadata that applicable policy permits.
+
+A resolvable reference proves neither truth nor authorization. Human decisions
+and source-authorization context remain distinct.
+
+## Source and Historical Relationships
+
+Corrections and replacements link to retained Source Artifacts or versions
+without changing retained content. Policy deletion preserves only permitted
+deletion-event metadata. Exclusions and supersession remain distinct historical
+relationships rather than silent removal.
+
+## Package Relationships
+
+Each Consumer Package has its own identity and links to its type, intended
+consumer, selection scope, selected inputs, decisions, transformations,
+manifest, limitations, and handoff context. Independently requested packages
+need not share an identity or be produced together.
 
 ## Boundary
 
-A Reference Record establishes identity and relationship. It does not make a
-claim true, replace preserved source material, or become an alternate
-Knowledge Model.
-
-Final reference fields, identifiers, persistence, resolution rules, and KGI
-boundary decisions remain future work.
+Reference is not an alternate source store, Knowledge Model, Verification
+authority, or Packaging owner. Detailed identifier, citation, lifecycle,
+compatibility, and resolution contracts require approved shared schemas before
+dependent implementation.

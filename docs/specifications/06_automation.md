@@ -1,30 +1,56 @@
-# ACMP Automation
+# ACMP Automation Specification
 
 ## Status
 
-Placeholder. Automation architecture is not finalized in version `0.1.0`.
+Authoritative conceptual boundary. Workflow states, transitions, validation,
+execution schemas, and implementation technology remain future approved work.
 
 ## Purpose
 
-The future Automation subsystem will coordinate repeatable ACMP workflows
-without changing protocol authority or bypassing human review.
+Automation coordinates repeatable ACMP activity while preserving Protocol,
+subsystem, verification, and human-approval boundaries.
 
-## Anticipated Scope
+## Coordination Scope
 
-Future design may address:
+Automation may coordinate Ingestion, Extraction, Verification, Knowledge,
+Reference, and Packaging. It may record known workflow inputs,
+transformations, versions, gate results, human decisions, failures, retries,
+and handoffs.
 
-- workflow automation across ingestion, extraction, verification, and
-  packaging;
-- migration pipelines for bounded source collections;
-- scheduled integrity, extraction, or package-generation processes;
-- retries, checkpoints, idempotency, and failure recovery;
-- future orchestration across local or distributed workers;
-- execution records, observability, and approval gates.
+Automation does not create source authorization, approve knowledge, invent
+missing facts, or conceal uncertainty and incomplete lineage.
+
+## Packaging Boundary
+
+Packaging remains a separate runtime capability and owns Consumer Package
+semantics. Automation may request or coordinate Packaging but cannot:
+
+- define package type or intended consumer;
+- define selection scope or package meaning;
+- weaken manifest, lineage, disclosure, or reproducibility obligations;
+- bypass selection, verification, or human-approval requirements;
+- assume that Migration and RAG packages must be produced together;
+- take ownership of consumer handoff responsibility.
+
+Automation records coordination context; Packaging records the package and its
+selection context.
+
+## Gate Enforcement
+
+Automation may enforce an approved gate, but gate execution is not human
+approval. Where a human decision is required, the authorized actor, scope,
+outcome, and available rationale remain distinct from automated activity.
+Missing approval or uncertain authority cannot be inferred or silently filled.
+
+## Provenance and Reference
+
+Automation records provenance created by its operations. Reference owns durable
+identifiers, resolvable citations, cross-object lineage, and historical
+relationships; it may index or normalize Automation provenance but cannot
+silently replace it.
 
 ## Boundary
 
-Automation coordinates approved work. It does not approve knowledge, invent
-missing facts, own the Knowledge Model, or grant itself external access.
-
-No workflow engine, scheduler, queue, deployment model, or automation schema
-is selected by this placeholder.
+Automation coordinates approved semantics defined elsewhere. Specific workflow
+fields, states, transitions, validation, processing, and technology require
+later approved specifications and schemas.

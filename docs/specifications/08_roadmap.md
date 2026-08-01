@@ -2,43 +2,69 @@
 
 ## Status
 
-Initial roadmap for ACMP version `0.1.0`. Phase names describe sequence and
-intent; they do not authorize implementation beyond an approved task.
+Authoritative sequencing and future-work domain for version `0.1.0`. Roadmap is
+not a runtime component. An entry records intent or dependency; it does not by
+itself approve implementation, a named integration, or a Protocol dependency.
 
-## Phase 1 — Architecture and Documentation
+## Completed Architecture Work
 
-Define ACMP's mission, protocol principles, subsystem boundaries, technical
-direction, and architecture decisions.
+- documentation-first repository structure established;
+- owner-approved architecture decision baseline D1-D12 recorded;
+- Protocol and runtime capability boundaries clarified;
+- Packaging conceptual boundary specified;
+- schema readiness gate accepted.
 
-## Phase 2 — Repository Bootstrap
+“Completed” here refers only to the listed specification work, not runtime
+functionality.
 
-Establish the documentation-first repository structure, version marker,
-specification foundation, and empty implementation boundaries.
+## Required Specification Work
 
-## Phase 3 — Core Protocol Implementation
+### Data Schema Specification
 
-Implement the minimum protocol core only after architecture, schemas,
-conformance expectations, and technology decisions are approved.
+Create, review, and approve the shared Data Schema Specification before
+implementing functionality that depends on it. The specification must keep
+conceptual descriptions, draft schema proposals, and approved normative
+schemas distinguishable.
 
-## Phase 4 — Subsystem Implementation
+This work is required and incomplete. No `docs/schemas/ACMP_Data_Schema.md`
+exists or is implied by this roadmap.
 
-Implement ingestion, extraction, verification, knowledge, reference,
-automation, and packaging capabilities through bounded modules and approved
-interfaces.
+### Subsystem Contracts
 
-## Phase 5 — AI Integration
+Define and approve subsystem-specific fields, states, transitions, validation,
+and processing where implementation depends on them. Shared identities,
+metadata, lifecycle, versioning, compatibility, and cross-subsystem invariants
+must remain consistent with Protocol.
 
-Introduce provider-abstracted AI assistance with versioned prompts,
-traceable outputs, evaluation, security controls, and human review.
+### Conformance, Security, and Retention
 
-## Phase 6 — Migration and RAG Packaging
+Define conformance expectations, threat and data-handling requirements, and
+interfaces to externally authorized retention policies without transferring
+human or governance authority to ACMP.
 
-Produce validated migration and RAG knowledge packages with manifests,
-lineage, consumer profiles, and reproducible generation workflows.
+## Implementation Sequence
+
+Implementation may begin only when its dependent shared contracts and schemas
+are approved. Candidate work includes bounded Ingestion, Extraction,
+Verification, Knowledge, Reference, Automation, and Packaging capabilities.
+Roadmap order does not waive verification, selection, or human-approval gates.
+
+## Integration Candidates
+
+Named integrations remain adapter-based candidates until each is individually
+approved. Discussion, examples, or roadmap placement do not make a platform a
+Protocol dependency. Approval must identify scope, authority, limitations, and
+applicable contracts.
+
+## Package Evolution
+
+Future package types may be proposed independently for particular consumers.
+Migration and RAG packages are not required as a pair. Serialized formats,
+provider-specific packages, and implementation technologies require separate
+approval and are not selected by the current Packaging specification.
 
 ## Roadmap Controls
 
-Before implementation phases begin, ACMP must resolve deferred schemas,
-technology ADRs, security requirements, and the planned KGI architecture
-comparison. A later phase must not be treated as approved merely because it
-appears in this roadmap.
+Every item must preserve human authority and transparent limitations. The
+Roadmap records sequencing and future work; accepted ADRs and approved
+specifications establish normative requirements.

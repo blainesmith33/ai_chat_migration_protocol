@@ -2,76 +2,64 @@
 
 ## Status
 
-Initial conceptual specification. Candidate schemas, taxonomies, and scoring
-calibration are not yet finalized.
+Authoritative conceptual boundary. Candidate schemas, taxonomies, validation,
+and scoring calibration remain future approved work.
 
-## Extraction Mission
+## Mission
 
-Extraction identifies meaningful, reusable knowledge in preserved Source
-Artifacts and expresses it as reviewable Knowledge Candidates without
-claiming that the candidates are verified.
+Extraction produces reviewable Knowledge Candidates from retained Source
+Artifacts without claiming verification or altering source content.
 
 ## Knowledge Candidates
 
-A Knowledge Candidate is a proposed unit of knowledge derived from one or
-more identified source regions. A candidate should be understandable enough
-to review independently while retaining the context required to avoid
-misrepresentation.
-
-Candidate identity must remain distinct from a verified Knowledge Object.
-Rejection or supersession does not erase the extraction record.
+A Knowledge Candidate is a proposed unit of knowledge derived from one or more
+identified source regions. Its identity remains distinct from Source Artifacts,
+Verification Records, and Knowledge Objects. Rejection, supersession,
+re-extraction, or exclusion does not erase its history.
 
 ## Classification
 
-Extraction may assign candidate types or topics to support routing and
-review. Classification must be:
+Extraction classifications are extensible and versioned. A classification
+identifies the rule, taxonomy, model, or human review context that produced it
+when known. Source-provided labels remain distinguishable from Extraction
+classifications.
 
-- versioned;
-- extensible;
-- traceable to the classifier or rule used;
-- distinguishable from source-provided labels;
-- revisable without changing the preserved source.
+No final taxonomy is approved by this baseline. Missing and uncertain
+classification context remains visible rather than being invented.
 
-The initial documentation does not define a final classification taxonomy.
+## Derived-Output Exclusion
 
-## Confidence Scoring
+Content may be excluded from a derived output only under an identified rule or
+review decision. The exclusion records its scope, reason, rule or decision
+context, and affected lineage. The preserved source remains unchanged.
 
-Confidence is a processing signal describing an extraction system's
-assessment of its result. A score must identify its method or model context
-and must not be interpreted as factual truth or human approval.
+Exclusion is not deletion, rejection, or proof that content lacks value. Human
+authority and applicable policy continue to govern approval and selection.
 
-Thresholds may route candidates for review, but they must not silently bypass
-human authority where approval is required.
+## Extraction Provenance
 
-## Lineage Tracking
+Extraction records provenance created by its operations, including known input
+artifacts and regions, transformations, versions, classification context,
+exclusions, errors, truncation, and incomplete results. Missing or uncertain
+lineage remains explicit.
 
-Each candidate must retain lineage sufficient to identify:
+Reference owns durable identifiers, resolvable citations, cross-object lineage,
+and historical relationships. It may index or normalize Extraction provenance
+but cannot silently replace it.
 
-- source artifact or artifacts;
-- relevant source region or selection;
-- extraction rule, prompt, model, or operator;
-- extraction execution and version context;
-- transformations applied to produce the candidate;
-- related candidates when content was split, combined, or deduplicated.
+## Automated and AI-Assisted Extraction
 
-Lineage is append-only evidence of derivation, not a substitute for the
-preserved source.
+Automated output is unverified. Confidence and classification assist routing
+and review; they do not establish truth or human approval. Extraction must not
+fill missing facts with plausible content or claim fidelity beyond evidence.
 
-## AI-Assisted Extraction Rules
+Named providers remain adapter concerns and are not Protocol dependencies
+without individual approval.
 
-AI-assisted extraction must:
+## Handoff Boundary
 
-1. operate through a provider abstraction;
-2. use identified prompt and model versions;
-3. receive only authorized source material;
-4. return candidates in a reviewable normalized form;
-5. record errors, refusals, truncation, and incomplete outputs;
-6. separate generated wording from direct source excerpts;
-7. avoid filling missing facts with plausible content;
-8. remain subject to verification and human approval.
-
-## Extraction Boundary
-
-Extraction ends with proposed candidates, classifications, confidence
-signals, and lineage. Evidence evaluation, approval, knowledge finalization,
-and consumer packaging occur elsewhere.
+Extraction ends with proposed candidates, versioned classification context,
+traceable exclusions, limitations, and originating provenance. Verification
+evaluates candidates; Knowledge manages eligible Knowledge Objects; Packaging
+selects consumer outputs. Specific fields, states, transitions, validation, and
+processing remain in later approved Extraction contracts and schemas.

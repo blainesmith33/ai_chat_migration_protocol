@@ -2,29 +2,47 @@
 
 ## Status
 
-Placeholder. The Knowledge Model is not finalized in version `0.1.0`.
+Authoritative conceptual boundary. Knowledge Object fields, states,
+transitions, validation, persistence, and serialized schemas remain future
+approved work.
 
 ## Purpose
 
-The future Knowledge Model will define how ACMP represents verified,
-migration-ready knowledge independently of source conversation structure and
-consumer-specific package formats.
+The Knowledge capability creates or updates Knowledge Objects from eligible
+Knowledge Candidates while preserving source, extraction, verification,
+decision, and historical lineage.
 
-## Relationship to Verified Knowledge
+## Verification Relationship
 
-A future Knowledge Object will be derived from one or more Knowledge
-Candidates with recorded verification outcomes. It must retain lineage to
-source artifacts, evidence, human authority, and relevant transformations.
+Verification Records document evaluation activity and human decisions about
+Knowledge Candidates. Eligibility under an applicable decision may permit a
+candidate to create or update a Knowledge Object. The candidate and
+Verification Record remain distinct and traceable.
 
-Verification eligibility does not by itself determine the final shape,
-identity, lifecycle, or governance of a Knowledge Object.
+ACMP does not currently define a separate persistent “Verified Knowledge”
+object. “Verified Knowledge” is a conceptual verified state unless a later
+approved schema decision explicitly establishes another object.
 
-## Required KGI Comparison
+## Authority and Limitations
 
-The Knowledge Governance Infrastructure (KGI) repository must be analyzed
-before this model is finalized. That comparison must determine whether ACMP
-knowledge concepts overlap with KGI concepts, what crosses the system
-boundary, and which system owns lifecycle and governance responsibilities.
+A Knowledge Object does not become universally true merely because it is
+eligible or approved for a stated scope. Human authority, decision scope,
+conflict, uncertainty, missing evidence, and known lineage limitations remain
+visible.
 
-Until that work is complete, this document intentionally defines no fields,
-schemas, persistence model, or KGI integration contract.
+Corrections and supersession create traceable history. They do not rewrite
+retained Source Artifact content or erase earlier candidates and decisions.
+
+## Provenance and Reference
+
+Knowledge records provenance created when Knowledge Objects are created,
+updated, or superseded. Reference owns durable identifiers, resolvable
+citations, cross-object lineage, and historical relationships; it may index or
+normalize Knowledge provenance but cannot silently replace it.
+
+## Boundary
+
+Knowledge does not define Verification decisions, Consumer Package selection,
+or downstream governance. Detailed fields, lifecycle states, transitions,
+validation, and processing require an approved Knowledge specification and
+shared schemas before dependent implementation.

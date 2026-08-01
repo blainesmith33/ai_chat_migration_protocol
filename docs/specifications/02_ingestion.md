@@ -2,88 +2,66 @@
 
 ## Status
 
-Initial conceptual specification. Adapter contracts and artifact schemas are
-not yet defined.
+Authoritative conceptual boundary. Adapter contracts and serialized Source
+Artifact schemas remain unapproved future work.
 
-## Ingestion Mission
+## Mission
 
-Ingestion acquires knowledge-bearing material, preserves it without silent
-transformation, records its origin and acquisition context, and makes it
-available to downstream extraction through a platform-independent boundary.
+Ingestion accepts any externally authorized knowledge-bearing source, retains
+its source content immutably, records acquisition provenance created by
+Ingestion, and exposes limitations to downstream capabilities.
 
-## Source Adapters
+## Authorization Boundary
 
-Source-specific behavior belongs in adapters. An adapter may handle an AI
-conversation export, document collection, structured archive, API, or other
-approved source.
+Authorization comes from the user, organization, or applicable governance
+policy. ACMP does not grant source authorization. Ingestion records available
+authorization context and must not conceal when that context is missing,
+uncertain, expired, or scope-limited.
 
-An adapter is responsible for:
+## Adapter Boundary
 
-- detecting or declaring source format and version;
-- reading source data without modifying it;
-- reporting unsupported or malformed content;
-- mapping source metadata into a normalized acquisition boundary;
-- preserving source-specific information needed for later inspection;
-- recording adapter and execution versions.
+Source-specific behavior belongs in adapters. Named integrations remain
+adapter-based Roadmap candidates until individually approved; discussion does
+not make a platform a Protocol dependency.
 
-Adapters must not embed extraction, verification, or target packaging policy.
+An adapter identifies its source and version when known, records unsupported or
+malformed content, preserves source-specific information needed for review,
+and does not embed extraction, verification, or packaging policy.
 
-## Source Preservation
+## Retained Source Artifacts
 
-Preservation occurs before semantic extraction. The preserved representation
-must be sufficient to:
+A Source Artifact is retained source content plus its available acquisition
+context. Retained content is immutable. Corrections or replacements create
+linked artifacts or versions rather than modifying the retained content.
 
-- reproduce or inspect the material received;
-- distinguish original bytes from normalized derivatives;
-- detect accidental changes;
-- support reprocessing with future extraction rules;
-- retain attachments or related components when authorized.
+If exact source content or metadata is unavailable, Ingestion records that
+limitation. It must not infer fidelity, completeness, authorship, or authority.
 
-If an exact source representation is unavailable, the limitation must be
-recorded rather than concealed.
+## Retention-Policy Deletion
 
-## Source Artifacts
+Deletion occurs only under an externally authorized retention policy. After a
+deletion, ACMP retains only deletion-event metadata permitted by that policy.
+The policy authority, scope, and known limitations are recorded when permitted.
 
-A Source Artifact is the protocol concept for preserved input material and
-its acquisition context. It may represent one file, one logical export, one
-attachment, or another bounded source unit.
+## Provenance Responsibility
 
-This definition does not establish a database table or final serialized
-schema.
+Ingestion records the provenance its acquisition and preservation operations
+create, including known inputs, adapter and operation versions,
+transformations, integrity activity, omissions, and warnings. Reference owns
+durable identifiers, resolvable citations, cross-object lineage, and historical
+relationships; it may index or normalize Ingestion provenance but cannot
+silently replace it.
 
-## Metadata Capture
+## Integrity Evidence
 
-Ingestion should capture, when available and authorized:
+Where a stable byte representation exists, integrity evidence should identify
+the representation and method evaluated. Integrity evidence supports change
+detection; it does not prove truth, authorship, completeness, authorization, or
+perfect provenance.
 
-- source system and export format;
-- source-provided identifiers;
-- acquisition method and timestamp;
-- adapter and protocol version;
-- content type, size, and encoding information;
-- parent-child or attachment relationships;
-- source-provided timestamps and actors;
-- warnings, omissions, and parsing limitations.
+## Handoff Boundary
 
-Missing metadata remains missing; adapters must not invent it.
-
-## Hashing and Integrity
-
-Ingestion must compute a documented content hash for preserved bytes where a
-stable byte representation exists. Hash records identify the algorithm and
-the exact representation hashed.
-
-Hashes provide integrity and duplicate-detection evidence. They do not prove
-truth, authorship, completeness, or authority.
-
-## Platform Independence
-
-The protocol core consumes normalized Source Artifacts rather than native
-platform APIs. Platform identifiers and metadata remain available through
-references, but downstream subsystems must not require one provider's export
-shape.
-
-## Ingestion Boundary
-
-Ingestion ends when source material and acquisition metadata are preserved,
-integrity evidence is recorded, and the artifact is available for extraction.
-Semantic claims and approval decisions belong to later subsystems.
+Ingestion ends when authorized source content and available acquisition context
+are retained, limitations are visible, and the Source Artifact can be resolved
+for Extraction. Specific fields, validation, persistence, and processing rules
+remain subject to approved Ingestion contracts and schemas.

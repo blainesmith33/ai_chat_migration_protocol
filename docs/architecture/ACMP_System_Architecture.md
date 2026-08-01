@@ -2,142 +2,142 @@
 
 ## Status
 
-Initial architecture definition for ACMP version `0.1.0`. This document
-defines system responsibilities and conceptual boundaries, not an
-implementation or database schema.
+Authoritative conceptual architecture baseline for ACMP version `0.1.0`.
+Accepted ADRs define the current decisions. This document does not establish a
+serialized schema or claim that implementation exists.
 
 ## System Purpose
 
-ACMP is a knowledge migration and transformation system. It converts AI
-conversations and other knowledge-bearing sources into preserved,
-traceable, human-reviewed knowledge packages suitable for migration or RAG
-consumption.
-
-## Mission
+ACMP transforms externally authorized knowledge-bearing source material into
+preserved evidence, reviewable knowledge, recorded verification decisions, and
+independently requested consumer packages.
 
 ACMP migrates knowledge, not conversations.
 
-The system must preserve original material, identify meaningful knowledge,
-retain lineage, support verification, and package approved outputs without
-making an AI provider or downstream knowledge platform part of the protocol
-core.
+## Specification and Repository Domains
 
-## Major Subsystems
+Protocol and Roadmap are not runtime processing components.
 
-| Subsystem | Responsibility | Primary conceptual output |
+- **Protocol** defines shared object contracts, minimum metadata, identity,
+  lifecycle, versioning, compatibility, and cross-subsystem invariants.
+- **Roadmap** records approved sequencing, dependencies, and future work.
+
+Runtime capabilities must conform to Protocol. Roadmap entries do not by
+themselves authorize implementation or create Protocol dependencies.
+
+## Runtime Capability Boundaries
+
+| Capability | Responsibility | Primary conceptual output |
 | --- | --- | --- |
-| Ingestion | Accept source material through adapters, preserve it, capture metadata, and establish integrity. | Source Artifact |
-| Extraction | Identify discrete, classifiable statements or structures that may contain reusable knowledge. | Knowledge Candidate |
-| Verification | Associate evidence and human decisions with candidates, including conflicts and rejection. | Verification Record |
-| Knowledge | Represent verified knowledge for migration while retaining source and verification lineage. | Knowledge Object |
-| Reference | Connect artifacts, candidates, evidence, knowledge, and packages through durable references. | Reference Record |
-| Automation | Coordinate repeatable protocol steps while respecting human approval boundaries. | Workflow execution record |
-| Packaging | Assemble selected knowledge, lineage, references, and manifests for a defined consumer. | Migration Package or RAG Knowledge Package |
+| Ingestion | Accept externally authorized sources, preserve retained content, and record acquisition provenance and limitations. | Source Artifact |
+| Extraction | Produce reviewable candidates, versioned classifications, and traceable exclusions without changing source content. | Knowledge Candidate |
+| Verification | Record evaluation activity, evidence, uncertainty, conflict, and human decisions concerning candidates. | Verification Record |
+| Knowledge | Create or update Knowledge Objects from eligible candidates while retaining decision and source lineage. | Knowledge Object |
+| Reference | Own durable identifiers, resolvable citations, cross-object lineage, and historical relationships. | Reference Record |
+| Automation | Coordinate approved work without defining package semantics or bypassing gates. | Workflow execution record |
+| Packaging | Select and assemble one or more independently requested consumer packages with manifests and lineage. | Consumer Package |
 
-These names describe protocol concepts. Their final fields and serialized
-schemas are deliberately deferred.
+Subsystem-specific fields, states, transitions, validation, and processing
+belong in subsystem specifications. Conceptual output names do not imply an
+approved persistence model.
 
-## Conceptual Processing Flow
+## Conceptual Processing Relationships
 
 ```text
-Source systems
-    │
-    ▼
-Ingestion ──► preserved Source Artifacts
-    │
-    ▼
-Extraction ──► Knowledge Candidates
-    │
-    ▼
-Verification ──► evidence and human decisions
-    │
-    ▼
-Knowledge ──► verified Knowledge Objects
-    │
-    ├────────► Reference and lineage records
-    ▼
-Packaging ──► Migration or RAG Knowledge Packages
+Externally authorized sources
+    |
+    v
+Ingestion -> immutable retained Source Artifacts
+    |
+    v
+Extraction -> Knowledge Candidates and traceable classifications/exclusions
+    |
+    v
+Verification -> Verification Records and human decisions
+    |
+    v
+Knowledge -> eligible Knowledge Objects
+    |
+    v
+Packaging -> independently requested Consumer Packages
+
+Reference supplies durable identity, citations, lineage, and history.
+Automation may coordinate runtime capabilities subject to Protocol gates.
 ```
 
-Automation may coordinate this flow, but it does not bypass verification or
-human authority.
+There is no separate persistent “Verified Knowledge” object in this baseline.
+Verification Records document evaluation and human decisions about Knowledge
+Candidates. An eligible candidate may create or update a Knowledge Object;
+“Verified Knowledge” describes a conceptual state only.
 
-## Subsystem Relationships
+## Source Preservation and Authorization
 
-### Ingestion and Extraction
+Retained Source Artifact content is immutable. Corrections and replacements
+create linked artifacts or versions. Deletion occurs only under an externally
+authorized retention policy, and ACMP retains only deletion-event metadata
+permitted by that policy.
 
-Ingestion establishes the preserved evidence boundary. Extraction consumes
-preserved artifacts and produces candidates without altering the source.
-Re-extraction must remain possible when extraction rules or models change.
+ACMP accepts any externally authorized knowledge-bearing source. Authorization
+comes from the user, organization, or applicable governance policy, not from
+ACMP. Missing authority evidence or source limitations must remain explicit.
 
-### Extraction and Verification
+## Provenance and Reference Responsibilities
 
-Extraction proposes; verification evaluates. Confidence scores are review
-signals, not approval. Verification must be able to reject, defer, or record
-conflict without removing the original candidate or source lineage.
+Each originating capability records provenance created by its operations.
+Reference owns durable identifiers, resolvable citations, cross-object lineage
+links, and historical relationships. Reference may index or normalize
+originating provenance but cannot silently replace it.
 
-### Verification and Knowledge
+ACMP records every known input, transformation, version, verification activity,
+human decision, and package-selection context. It does not claim complete or
+perfect provenance when evidence is missing or uncertain.
 
-The Knowledge subsystem consumes verification outcomes. A Knowledge Object
-must be traceable to the relevant candidate, evidence, and human authority.
-The final Knowledge Model is not established until the planned KGI
-comparison is complete.
+## Packaging and Automation
 
-### Reference and All Other Subsystems
+Packaging is separate from Automation. Packaging defines the meaning,
+selection scope, intended consumer, lineage, manifest, disclosure, approval,
+reproducibility, and handoff obligations of a Consumer Package. Automation may
+coordinate Packaging but cannot define those semantics or bypass selection,
+verification, or human-approval requirements.
 
-Reference capability is cross-cutting. It preserves identity and lineage
-across transformations without becoming a second knowledge store.
-
-### Automation and Human Authority
-
-Automation sequences work, records execution, and enforces configured gates.
-It does not make unapproved knowledge authoritative.
-
-### Packaging and Consumers
-
-Packaging creates consumer-specific outputs from approved selections. A
-package includes sufficient manifest and lineage information for the target
-to inspect what it received. ACMP does not own the target system's runtime
-governance after handoff.
+A request may produce one or more Consumer Packages independently. Migration
+and RAG packages are not required as a pair.
 
 ## Architectural Boundaries
 
-ACMP owns:
+ACMP owns its recorded preservation, transformation, verification, identity,
+lineage, selection, and packaging activities. It does not own source-platform
+behavior, grant source authorization, establish truth beyond evidence and
+human decisions, or govern a consumer after handoff.
 
-- source acquisition through defined adapters;
-- preservation and integrity evidence;
-- extraction into reviewable candidates;
-- verification workflow and recorded authority;
-- transformation into migration-ready knowledge;
-- lineage and reference continuity;
-- generation of migration and RAG packages.
-
-ACMP does not own:
-
-- the source platform or its native data lifecycle;
-- truth merely because an AI system asserted it;
-- final governance inside a downstream knowledge system;
-- target-system retrieval, ranking, or application behavior;
-- KGI architecture or responsibilities before the planned comparison;
-- business policy unrelated to migration protocol behavior.
+Named integrations remain adapter-based Roadmap candidates until individually
+approved. Discussion alone does not make a platform a Protocol dependency.
 
 ## Architectural Invariants
 
-1. Preserved source material is never silently replaced by a transformation.
-2. Every derived result retains lineage to its inputs and processing context.
-3. Human approval is explicit and distinguishable from automated scoring.
-4. Conflicts remain visible until resolved or deliberately accepted.
-5. Packages are reproducible from identified source, rules, decisions, and
-   versions where practical.
-6. Provider-specific behavior remains behind adapters.
-7. Deferred models and schemas are not implied by conceptual names.
+1. Retained Source Artifact content is immutable except for externally
+   authorized policy deletion, with only permitted deletion-event metadata
+   retained.
+2. Corrections, replacements, transformations, and exclusions are linked and
+   traceable without rewriting preserved source.
+3. Known provenance is recorded; missing and uncertain lineage stays visible.
+4. Human authority is explicit and distinguishable from automated evaluation.
+5. Packaging and Automation remain separate capability boundaries.
+6. Consumer packages are independently requested and identify type, intended
+   consumer, selection scope, lineage, and limitations.
+7. Shared approved contracts and schemas precede dependent implementation.
+8. Conceptual descriptions, draft proposals, and approved normative schemas
+   remain distinguishable.
 
-## Related Specifications
+## Related Specifications and Decisions
 
 - [Protocol](../specifications/01_protocol.md)
 - [Ingestion](../specifications/02_ingestion.md)
 - [Extraction](../specifications/03_extraction.md)
 - [Verification](../specifications/04_verification.md)
-- [Knowledge Model Placeholder](../specifications/05_knowledge_model.md)
-- [Automation Placeholder](../specifications/06_automation.md)
-- [Reference Placeholder](../specifications/07_reference.md)
+- [Knowledge Model](../specifications/05_knowledge_model.md)
+- [Automation](../specifications/06_automation.md)
+- [Reference](../specifications/07_reference.md)
+- [Roadmap](../specifications/08_roadmap.md)
+- [Packaging](../specifications/packaging.md)
+- [Accepted architecture decisions](decisions/ADR-0002-source-preservation-and-lineage.md)

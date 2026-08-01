@@ -2,118 +2,114 @@
 
 ## Status
 
-Initial technical direction for ACMP version `0.1.0`. Technology selection,
-schema design, and implementation are intentionally deferred.
+Authoritative technical boundary for ACMP version `0.1.0`. It defines contract
+and capability separation without selecting implementation technologies or
+establishing a serialized data schema.
 
-## Modular Architecture
+## Domain Separation
 
-ACMP is organized as a modular system whose protocol responsibilities remain
-separable:
+ACMP distinguishes specification domains from runtime capabilities:
 
-- ingestion adapters;
-- source preservation;
-- extraction engines;
-- verification workflows;
-- knowledge transformation;
-- reference and lineage services;
-- automation and orchestration;
-- package generation.
+- Protocol is the normative contract domain.
+- Roadmap is the sequencing and future-work domain.
+- Ingestion, Extraction, Verification, Knowledge, Reference, Automation, and
+  Packaging are runtime capability boundaries.
 
-Subsystems should communicate through explicit, versioned contracts rather
-than shared undocumented state. Provider and storage details belong behind
-interfaces so the protocol core can be tested independently.
+Protocol and Roadmap are not deployable processing components. A physical
+implementation may combine capabilities, but it must preserve their approved
+responsibility and authority boundaries.
 
-## Local-First Approach
+## Contract Responsibilities
 
-The initial direction is local-first:
+Protocol defines shared object contracts, minimum metadata categories,
+identity rules, lifecycle semantics, versioning, compatibility, and
+cross-subsystem invariants. Each subsystem specification owns its particular
+fields, states, transitions, validation, and processing rules.
 
-- source preservation and migration work can run without a hosted control
-  plane;
-- users retain custody of source artifacts and intermediate results;
-- processing state can be inspected and backed up locally;
-- network access is explicit and limited to configured adapters or AI
-  providers;
-- a local workflow remains viable even if future hosted services exist.
+Conceptual contracts are not serialized schemas. Functionality depending on a
+shared contract or schema may be implemented only after that contract or
+schema is approved. The required Data Schema Specification remains future work.
 
-Local-first does not mean single-user forever. It defines a deployable
-baseline and a data-custody boundary.
+## Conceptual Records
 
-## Technology Direction
-
-Technology choices must support:
-
-- deterministic serialization and hashing;
-- durable local storage;
-- versioned schema evolution;
-- streaming or incremental processing for large sources;
-- isolated provider adapters;
-- testable workflow boundaries;
-- exportable packages and manifests;
-- operation on common developer workstations.
-
-No programming language, database engine, framework, message system, or
-deployment platform is selected by this document. Material selections
-require later ADRs.
-
-## Conceptual Storage Model
-
-ACMP requires logically distinct storage areas:
-
-| Storage area | Purpose |
+| Record concept | Boundary |
 | --- | --- |
-| Source | Preserved source artifacts and acquisition metadata |
-| Candidate | Extracted knowledge candidates and extraction context |
-| Verification | Evidence, review state, conflicts, and human decisions |
-| Knowledge | Verified migration knowledge in the future Knowledge Model |
-| Reference | Identity, lineage, and cross-record references |
-| Package | Generated manifests and consumer-specific outputs |
-| Operations | Workflow state, logs, diagnostics, and audit events |
+| Source Artifact | Immutable retained content plus authorized acquisition context and known limitations |
+| Knowledge Candidate | Proposed knowledge plus extraction provenance and classification context |
+| Verification Record | Evaluation activity, evidence references, uncertainty, conflict, and human decisions |
+| Knowledge Object | Knowledge created or updated from eligible candidates; not a separate “Verified Knowledge” record |
+| Reference Record | Durable identity, resolvable citation, lineage, and historical relationships |
+| Workflow execution record | Automation activity and gate outcomes without package ownership |
+| Consumer Package | Independently requested selected content, manifest, lineage, disclosures, and handoff context |
 
-Logical separation does not require separate databases. Physical layout,
-schemas, retention, indexing, and transaction boundaries remain undecided.
-Original artifacts and derived records must not be conflated.
+Final fields, encodings, persistence, and validation are deferred to approved
+schemas and subsystem specifications.
 
-## AI Provider Abstraction
+## Provenance Architecture
 
-AI-assisted extraction must use provider adapters. The protocol core should
-receive a normalized request/response record that can identify:
+Originating capabilities record the provenance their operations create.
+Reference owns durable identifiers, resolvable citations, cross-object lineage
+links, and historical relationships. It may index or normalize originating
+provenance, but it must not silently replace or overstate it.
 
-- provider and model version;
-- prompt or extraction-rule version;
-- input artifact references;
-- generated candidate output;
-- provider metadata needed for reproducibility and review;
-- errors, refusals, and incomplete results.
+Every known input, transformation, version, verification activity, human
+decision, and package-selection context is recorded. Missing or uncertain
+lineage remains explicit; the system does not claim provenance beyond evidence.
 
-Provider output is unverified. Changing providers or models must not erase
-the lineage of earlier runs.
+## Preservation and Retention Boundary
 
-## Security and Data Handling Direction
+Retained Source Artifact content is immutable. A correction or replacement is
+represented by a linked artifact or version. Deletion is permitted only under
+an externally authorized retention policy, and remaining deletion-event
+metadata is limited to what that policy permits.
 
-The future implementation must support data minimization, explicit network
-boundaries, secret isolation, access control appropriate to local data, and
-safe handling of potentially sensitive source conversations. Migration
-packages must not include material solely because it was ingested.
+This boundary does not prescribe storage technology or a retention schedule.
+ACMP records the authorization and limitations available to it rather than
+creating external authority.
 
-Concrete threat models and security controls require dedicated design work.
+## Packaging and Coordination
 
-## Future Deployment Model
+Packaging owns Consumer Package semantics. Automation may request or coordinate
+Packaging through approved contracts, but cannot redefine selection, manifest,
+lineage, disclosure, verification, approval, reproducibility, or handoff
+requirements.
 
-The architecture should permit progressive deployment without changing the
-protocol concepts:
+Each requested package stands on its own and identifies its type, intended
+consumer, selection scope, and lineage. Different package types may be
+requested separately; no paired Migration/RAG production rule exists.
 
-1. local command-line or desktop-oriented processing;
-2. local service mode for repeatable workflows;
-3. team deployment with shared review and storage;
-4. optional distributed workers or hosted integrations.
+## Adapter Independence
 
-These are compatibility targets, not a committed delivery plan. A future
-deployment must preserve local export, lineage, human authority, and
-provider independence.
+Sources and integrations remain behind adapter boundaries. ACMP accepts any
+externally authorized knowledge-bearing source that an approved adapter can
+represent without concealing limitations. Named integrations remain Roadmap
+candidates until individually approved and do not become Protocol dependencies
+through discussion.
+
+## Technology and Deployment Deferral
+
+No language, database, framework, queue, workflow engine, provider, serialized
+package format, or deployment platform is selected by this architecture.
+Local-first operation remains a direction for custody and inspectability, not
+an implementation claim.
+
+## Readiness Gate
+
+Before dependent functionality begins:
+
+1. the necessary shared contract and schema must be identified;
+2. conceptual text, draft proposals, and approved normative artifacts must be
+   labeled distinctly;
+3. human approval must be recorded;
+4. limitations and unresolved compatibility questions must remain visible.
+
+The Data Schema Specification is required and incomplete. No file in
+`docs/schemas/` is created by this decision baseline.
 
 ## Related Documents
 
 - [System Architecture](ACMP_System_Architecture.md)
 - [Protocol](../specifications/01_protocol.md)
+- [Packaging](../specifications/packaging.md)
 - [Roadmap](../specifications/08_roadmap.md)
-- [ADR-0001: Repository Structure](decisions/ADR-0001-repository-structure.md)
+- [Schema Readiness Gate](decisions/ADR-0007-schema-readiness-gate.md)
