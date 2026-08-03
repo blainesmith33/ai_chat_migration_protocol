@@ -24,6 +24,10 @@ activity, human decisions, and package-selection context. Missing or uncertain
 lineage remains visible. ACMP never claims provenance beyond the available
 evidence.
 
+ACMP and KGI are separate, independently usable systems. ACMP owns migration
+and consumer handoff; KGI owns governance of representations it accepts. A
+future integration is optional and requires a separate approved contract.
+
 ## Design Principles
 
 1. **Preserve source immutably.** Corrections and replacements create linked
@@ -86,6 +90,7 @@ Data Schema Specification are not complete.
 - [Roadmap](docs/specifications/08_roadmap.md)
 - [Packaging](docs/specifications/packaging.md)
 - [Architecture decisions](docs/README.md#architecture-decisions)
+- [ADR-0008: ACMP–KGI Responsibility Boundary](docs/architecture/decisions/ADR-0008-acmp-kgi-responsibility-boundary.md)
 
 ## Current Development Status
 

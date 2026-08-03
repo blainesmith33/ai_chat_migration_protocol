@@ -79,3 +79,8 @@ the recorded handoff boundary. The receiving consumer is responsible for
 acknowledgment, import, runtime use, and downstream governance unless a later
 approved contract states otherwise. Known handoff failures or limitations
 remain traceable.
+
+ACMP may record a receiver-reported acknowledgment, rejection, partial import,
+or failure as handoff evidence. Recording that report does not decide the
+receiver's governance acceptance or alter the receiver's retained
+representation.

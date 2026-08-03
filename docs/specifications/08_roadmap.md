@@ -12,7 +12,8 @@ itself approve implementation, a named integration, or a Protocol dependency.
 - owner-approved architecture decision baseline D1-D12 recorded;
 - Protocol and runtime capability boundaries clarified;
 - Packaging conceptual boundary specified;
-- schema readiness gate accepted.
+- schema readiness gate accepted;
+- ACMP–KGI responsibility boundary established by ADR-0008.
 
 “Completed” here refers only to the listed specification work, not runtime
 functionality.
@@ -55,6 +56,9 @@ Named integrations remain adapter-based candidates until each is individually
 approved. Discussion, examples, or roadmap placement do not make a platform a
 Protocol dependency. Approval must identify scope, authority, limitations, and
 applicable contracts.
+
+Any KGI integration remains optional future work requiring a separate approved
+adapter, interface, compatibility, and implementation decision.
 
 ## Package Evolution
 

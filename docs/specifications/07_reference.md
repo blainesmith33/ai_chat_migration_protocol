@@ -21,6 +21,12 @@ owns:
 - relationships across correction, replacement, versioning, exclusion,
   supersession, reprocessing, selection, and handoff history.
 
+Reference owns resolvable ACMP citations, ACMP cross-object lineage, and ACMP
+historical relationships. It may record externally reported handoff or
+lifecycle events as evidence, but it does not create, mutate, resolve, or
+govern identifiers, records, or retained representations owned by a receiving
+system.
+
 Reference may index or normalize originating provenance for resolution and
 cross-object use. It cannot silently replace the originating record, invent
 missing lineage, or turn uncertain provenance into a stronger claim.

@@ -11,6 +11,10 @@ by `python3 scripts/bootstrap_acmp_docs.py --list`.
 
 ## Architecture Decisions
 
+ACMP and KGI are separate, independently usable systems. ACMP owns migration
+and consumer handoff; KGI owns governance of representations it accepts. A
+future integration is optional and requires a separate approved contract.
+
 - [ADR-0001: Documentation-First Modular Repository Structure](architecture/decisions/ADR-0001-repository-structure.md)
 - [ADR-0002: Source Preservation and Lineage](architecture/decisions/ADR-0002-source-preservation-and-lineage.md)
 - [ADR-0003: System Domains and Runtime Boundaries](architecture/decisions/ADR-0003-system-domains-and-runtime-boundaries.md)
@@ -18,6 +22,7 @@ by `python3 scripts/bootstrap_acmp_docs.py --list`.
 - [ADR-0005: Consumer Package Semantics](architecture/decisions/ADR-0005-consumer-package-semantics.md)
 - [ADR-0006: Source and Integration Independence](architecture/decisions/ADR-0006-source-and-integration-independence.md)
 - [ADR-0007: Schema Readiness Gate](architecture/decisions/ADR-0007-schema-readiness-gate.md)
+- [ADR-0008: ACMP–KGI Responsibility Boundary](architecture/decisions/ADR-0008-acmp-kgi-responsibility-boundary.md)
 
 ## Specifications
 

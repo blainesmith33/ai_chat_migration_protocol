@@ -17,6 +17,12 @@ Reference, and Packaging. It may record known workflow inputs,
 transformations, versions, gate results, human decisions, failures, retries,
 and handoffs.
 
+Automation coordinates only approved ACMP capabilities, gates, and handoff
+actions. It cannot infer or record a receiving system's governance acceptance,
+operate under that system's organizational authority, or modify the
+receiver's retained representation without a separately approved interface
+and authorization.
+
 Automation does not create source authorization, approve knowledge, invent
 missing facts, or conceal uncertainty and incomplete lineage.
 

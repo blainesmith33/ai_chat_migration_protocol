@@ -36,6 +36,11 @@ ACMP does not currently define a persistent “Verified Knowledge” object. The
 term describes a conceptual verified state unless a later approved schema
 decision establishes a separate object.
 
+Eligibility means eligibility for the identified ACMP action or authorized
+ACMP output. An eligible candidate may create or update a portable ACMP
+Knowledge Object; it does not thereby become authorized for organizational
+reliance, retrieval, or acceptance by a receiving governance system.
+
 ## Minimum Shared Metadata
 
 When applicable and available, every shared object contract must identify:
@@ -58,6 +63,11 @@ Retained Source Artifact content is immutable. Corrections and replacements
 create linked artifacts or versions. Derived objects retain their own identity
 and links to prior inputs or states. Supersession, rejection, exclusion, and
 reprocessing preserve history rather than silently rewriting it.
+
+Protocol lifecycle rules govern ACMP-managed objects and records. Correction,
+versioning, rejection, exclusion, reprocessing, and supersession preserve
+ACMP history but do not alter or govern a downstream system's retained
+representation.
 
 Deletion occurs only under an externally authorized retention policy. ACMP
 retains only the deletion-event metadata that policy permits.

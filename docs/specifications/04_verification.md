@@ -7,9 +7,13 @@ validation rules, and reviewer permissions remain future approved work.
 
 ## Mission
 
-Verification evaluates Knowledge Candidates against available source material,
-evidence, conflicts, uncertainty, and human judgment. It records activity and
-decisions without claiming certainty beyond evidence.
+Verification evaluates whether ACMP's derived representations faithfully and
+sufficiently reflect the available source evidence for the identified
+migration or Consumer Package purpose. It records completeness, conflicts,
+uncertainty, limitations, and migration suitability. It does not determine
+organizational truth, authorize retrieval or reliance, or constitute a
+receiving system's governance acceptance. It does not claim certainty beyond
+the available evidence.
 
 ## Verification Records
 
@@ -33,10 +37,18 @@ the candidate, evidence, uncertainty, or decision history.
 
 ## Human Decision Boundary
 
-Only an authorized human may record a human approval decision for its stated
-scope. Automation may collect evidence, identify conflict, recommend routing,
-or present a decision interface. It may not impersonate a reviewer or convert
-confidence into approval.
+Only an authorized human may record a human approval decision. Every approval
+must identify its subject, action, scope, authority basis, evidence, and
+limitations. An ACMP approval authorizes only the recorded ACMP action; it
+cannot be interpreted as downstream governance approval.
+
+Automation may collect evidence, identify conflict, or present a decision
+interface. It may not impersonate a reviewer or convert confidence into
+approval.
+
+Automation may recommend internal ACMP workflow or review routing, but it may
+not record the human decision or route knowledge under a receiver's
+organizational authority.
 
 Applicable external governance may require additional review. ACMP records the
 known authority and limitation context but does not create that authority.
@@ -45,8 +57,11 @@ known authority and limitation context but does not create that authority.
 
 Conflicting candidates or evidence remain visible with their known provenance,
 context, decision, rationale, scope, and date. Missing evidence and unresolved
-uncertainty remain explicit. A later decision may supersede an earlier outcome
-without silently rewriting history.
+uncertainty remain explicit.
+
+Later evidence or an authorized later decision may supersede an ACMP outcome
+while preserving its history. That supersession affects only the identified
+ACMP records and does not mutate a downstream representation.
 
 ## Provenance and Reference
 

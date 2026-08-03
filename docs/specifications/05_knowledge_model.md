@@ -8,6 +8,11 @@ approved work.
 
 ## Purpose
 
+An ACMP Knowledge Object is a portable, evidence-linked representation
+produced and managed within ACMP's migration and consumer-handoff lifecycle.
+It preserves verification state, uncertainty, limitations, provenance,
+references, versions, and relationships needed for an authorized ACMP output.
+
 The Knowledge capability creates or updates Knowledge Objects from eligible
 Knowledge Candidates while preserving source, extraction, verification,
 decision, and historical lineage.
@@ -15,9 +20,9 @@ decision, and historical lineage.
 ## Verification Relationship
 
 Verification Records document evaluation activity and human decisions about
-Knowledge Candidates. Eligibility under an applicable decision may permit a
-candidate to create or update a Knowledge Object. The candidate and
-Verification Record remain distinct and traceable.
+Knowledge Candidates. Eligibility for the stated ACMP action or output under an
+applicable decision may permit a candidate to create or update a Knowledge
+Object. The candidate and Verification Record remain distinct and traceable.
 
 ACMP does not currently define a separate persistent “Verified Knowledge”
 object. “Verified Knowledge” is a conceptual verified state unless a later
@@ -29,6 +34,11 @@ A Knowledge Object does not become universally true merely because it is
 eligible or approved for a stated scope. Human authority, decision scope,
 conflict, uncertainty, missing evidence, and known lineage limitations remain
 visible.
+
+Creation, update, eligibility, approval, or packaging of an ACMP Knowledge
+Object does not make it a permanent organizational truth, authorize retrieval
+or reliance, or create or modify a receiving system's governed
+representation.
 
 Corrections and supersession create traceable history. They do not rewrite
 retained Source Artifact content or erase earlier candidates and decisions.

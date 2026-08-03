@@ -105,6 +105,17 @@ and RAG packages are not required as a pair.
 
 ## Architectural Boundaries
 
+ACMP ends at an inspectable consumer handoff for each Consumer Package. ACMP
+remains responsible for its Source Artifacts, migration-scoped verification,
+portable Knowledge Objects, lineage, package construction, and handoff
+evidence. A receiving system remains responsible for its own acceptance,
+retained representation, organizational authority, retrieval authorization,
+and downstream governance.
+
+KGI is a separate, independently usable project. It may be supported in the
+future as an optional downstream consumer, but it is not an ACMP dependency
+and no ACMP–KGI interface is established by this architecture.
+
 ACMP owns its recorded preservation, transformation, verification, identity,
 lineage, selection, and packaging activities. It does not own source-platform
 behavior, grant source authorization, establish truth beyond evidence and

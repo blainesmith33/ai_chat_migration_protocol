@@ -36,11 +36,11 @@ schema is approved. The required Data Schema Specification remains future work.
 | --- | --- |
 | Source Artifact | Immutable retained content plus authorized acquisition context and known limitations |
 | Knowledge Candidate | Proposed knowledge plus extraction provenance and classification context |
-| Verification Record | Evaluation activity, evidence references, uncertainty, conflict, and human decisions |
-| Knowledge Object | Knowledge created or updated from eligible candidates; not a separate “Verified Knowledge” record |
+| Verification Record | Evaluation activity, evidence references, source fidelity, extraction quality, disclosed uncertainty, conflict, human decisions, and eligibility for an authorized ACMP output |
+| Knowledge Object | Portable ACMP knowledge created or updated from eligible candidates; not permanent organizational truth or a separate “Verified Knowledge” record |
 | Reference Record | Durable identity, resolvable citation, lineage, and historical relationships |
-| Workflow execution record | Automation activity and gate outcomes without package ownership |
-| Consumer Package | Independently requested selected content, manifest, lineage, disclosures, and handoff context |
+| Workflow execution record | Coordination of ACMP work and gate outcomes without package ownership or inferred KGI acceptance |
+| Consumer Package | Independently requested selected content, manifest, lineage, disclosures, and recorded handoff without receiver acceptance or downstream-use decisions |
 
 Final fields, encodings, persistence, and validation are deferred to approved
 schemas and subsystem specifications.
@@ -85,6 +85,10 @@ externally authorized knowledge-bearing source that an approved adapter can
 represent without concealing limitations. Named integrations remain Roadmap
 candidates until individually approved and do not become Protocol dependencies
 through discussion.
+
+A KGI adapter, package profile, identity mapping, acknowledgment mechanism,
+lifecycle-feedback mechanism, or compatibility contract requires a separate
+approved decision and specification.
 
 ## Technology and Deployment Deferral
 

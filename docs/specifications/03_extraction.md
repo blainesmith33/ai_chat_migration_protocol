@@ -53,6 +53,10 @@ Automated output is unverified. Confidence and classification assist routing
 and review; they do not establish truth or human approval. Extraction must not
 fill missing facts with plausible content or claim fidelity beyond evidence.
 
+Extraction metadata may assist internal ACMP workflow routing and review. It
+does not perform organizational knowledge routing or grant downstream
+governance authority.
+
 Named providers remain adapter concerns and are not Protocol dependencies
 without individual approval.
 
