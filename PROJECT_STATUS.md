@@ -1,11 +1,22 @@
 # PROJECT_STATUS — ai_chat_migration_protocol
 
-Reviewed: 2026-12-08.
+Reviewed: 2026-12-09. Version: 0.1.0.
 
-## Current state and next work
+## Integrated baseline and recovered work
 
-Version 0.1.0 documentation-first protocol. Architecture baseline and eight numbered ADRs, subsystem specifications and documentation bootstrap script present. Runtime implementation and normative data schemas not established. ACMP owns migration and consumer handoff; KGI owns governance of accepted representations. Next: satisfy schema readiness gate and approve normative contracts before implementation. No runtime or conformance suite present.
+Main retains the accepted conceptual architecture, eight original ADRs, subsystem specifications and extracted chats. The recovery branch adds the exact owner-approved shared prose Data Schema Specification, D01–D18 decision and approval evidence, specification approval record, readiness assessment, accepted minimum ingestion plan, handoffs and receipts. ADR-0009 is a proposed repository adoption record; integration review remains pending.
 
-## Evidence and verification
+The approved specification was matched to original Git blob 7bafba087dc890a264b3c18bed01cfe008cf3c97. Its recorded SHA-256 is 3a40d2cb3057943a5f3b37154a494c48b7c385abe55fb2695c58440c17fc1279. See [historical inventory](docs/history/README.md).
 
-Static repository tree and README review; historical validation claims are attributed to the README and were not reproduced. No runtime tests or implementation changes performed. See [README.md](README.md) for detailed architecture and limitations.
+## Selected direction and remaining gates
+
+- U1: Python, uv lock and pinned JSON Schema Draft 2020-12 validator.
+- U2: offline tag URI schema identifiers.
+- U3: real pilot input scope unresolved.
+- U4: private output and retention boundary unresolved.
+- Next: review the recovery diff, execute generator validation, accept repository adoption, then approve dependency-ordered Source Artifact contracts, machine schemas and synthetic fixtures before implementing the minimum Git ingestion slice.
+- No runtime, executable schemas, conformance suite or real ingestion pilot is established. No RAG profile or KGI integration is approved.
+
+## Recovery limitations
+
+The original external KGI audit, review and corrections remain unrecovered; ADR-0008 preserves their accepted boundary. The governance charter was proposed, not confirmed as a standalone original. The historical integration report, patch and receipt were not found at their designated GACP paths. Local uncommitted work was not inspected. The new recovery branch is not merged to main. Generator execution and independent SHA-256 verification of all recovered files remain pending; Git blob identity of the approved prose was verified. No runtime tests were run.

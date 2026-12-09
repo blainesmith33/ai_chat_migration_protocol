@@ -1,106 +1,65 @@
-# AI Chat Migration Protocol
+# AI Chat Migration Protocol (ACMP)
 
-Version: `0.1.0`
+Version: `0.1.0` — documentation-first, pre-implementation.
 
 ## Mission
 
-ACMP is a knowledge migration and transformation system.
+ACMP migrates knowledge, not conversations. It is a platform-independent knowledge preservation, migration and transformation protocol intended to make accumulated intellectual work portable across AI environments without losing evidence, authority, uncertainty or history.
 
-ACMP migrates knowledge, not conversations.
+A conversation export preserves messages. ACMP aims to preserve decisions, requirements, procedures and other knowledge as inspectable records linked to immutable retained source content. It accepts any externally authorized knowledge-bearing source that an approved adapter can represent.
 
-It accepts externally authorized knowledge-bearing sources, preserves source
-material, extracts reviewable knowledge, records verification and human
-decisions, and produces independently requested consumer packages with
-traceable limitations.
+## Architecture
 
-## Authority and Scope
+Protocol defines shared contracts; Roadmap defines sequencing. Neither is a runtime component.
 
-Source authorization comes from the user, organization, or applicable
-governance policy. ACMP records the authorization context available to it; it
-does not grant authorization or make source claims authoritative.
+| Capability | Responsibility | Canonical record |
+| --- | --- | --- |
+| Ingestion | Acquire and preserve authorized sources | Source Artifact |
+| Extraction | Identify reviewable knowledge and exclusions | Knowledge Candidate |
+| Verification | Record evaluation, evidence and scoped human decisions | Verification Record |
+| Knowledge | Create or update eligible portable knowledge | Knowledge Object |
+| Reference | Durable identity, citations, lineage and history | Reference Record |
+| Automation | Coordinate workflows, gates and retries | Workflow Execution Record |
+| Packaging | Independently requested consumer outputs and manifests | Consumer Package |
 
-ACMP records all known inputs, transformations, versions, verification
-activity, human decisions, and package-selection context. Missing or uncertain
-lineage remains visible. ACMP never claims provenance beyond the available
-evidence.
+Reference and Automation span the processing capabilities. There is no separate persistent Verified Knowledge record.
 
-ACMP and KGI are separate, independently usable systems. ACMP owns migration
-and consumer handoff; KGI owns governance of representations it accepts. A
-future integration is optional and requires a separate approved contract.
+## Shared data contract
 
-## Design Principles
+The owner approved D01–D18 and the shared prose Data Schema Specification on 2026-08-10. The original specification is preserved byte-for-byte at [docs/specifications/data_schema.md](docs/specifications/data_schema.md); its historical draft header is interpreted by [ADR-0009](docs/architecture/decisions/ADR-0009-shared-data-schema-baseline.md). Repository adoption is proposed on the recovery branch pending integration review.
 
-1. **Preserve source immutably.** Corrections and replacements create linked
-   artifacts or versions; they do not rewrite retained source content.
-2. **Migrate knowledge, not interface history.** Conversations are possible
-   inputs; structured, reviewable knowledge is the migration objective.
-3. **Humans retain authority.** Automated extraction and scoring inform
-   review but do not grant approval.
-4. **Expose evidence limits.** Conflicts, exclusions, missing lineage, and
-   uncertainty remain traceable.
-5. **Keep boundaries explicit.** Packaging defines consumer-package semantics;
-   Automation may coordinate Packaging but does not own those semantics.
-6. **Remain platform-independent.** Sources and consumers use adapters; no
-   named integration is a Protocol dependency without separate approval.
-7. **Gate implementation on approved contracts.** Conceptual descriptions,
-   draft schemas, and approved normative schemas remain distinguishable.
+The contract defines UTF-8 JSON interchange, JSON Schema Draft 2020-12, canonical object kinds, shared envelopes and payloads, logical and exact-version identity, authority, structured absence, citation resolution, lifecycle, provenance, detached integrity bindings, compatibility, diagnostics and conformance evidence. It does not establish executable schemas or runtime functionality.
 
-## Repository Domains and Runtime Capabilities
+## Authority and boundaries
 
-Protocol and Roadmap are specification and repository domains, not runtime
-processing components. Protocol defines shared normative contracts and
-cross-subsystem invariants. Roadmap records sequencing and future work.
+- Source authorization comes from humans or external governance; ACMP records rather than grants it.
+- Retained source content is immutable except externally authorized policy deletion. Corrections and replacements preserve linked history.
+- Known provenance is recorded; missing evidence and uncertainty remain visible.
+- Confidence, schema validity, integrity and workflow success do not confer human approval or truth.
+- Packaging owns package semantics; Automation coordinates without bypassing gates.
+- Migration and RAG packages are independently requested. RAG-specific chunking, embeddings, indexing and retrieval are not established.
+- ACMP ends at inspectable consumer handoff. KGI independently governs representations it accepts. GACP governs development handoffs, not ACMP runtime. Named integrations require separate approved contracts.
 
-The runtime capability boundaries are Ingestion, Extraction, Verification,
-Knowledge, Reference, Automation, and Packaging. Subsystem-specific fields,
-states, transitions, validation, and processing remain in their respective
-specifications.
+## Implementation direction
 
-## Repository Purpose
+The accepted minimum ingestion plan targets a read-only Git commit-tree adapter, Source Artifact records, detached integrity and validation reports, private storage, idempotency and synthetic conformance fixtures. Python, uv, a pinned Draft 2020-12 validator and offline tag URI identifiers were selected for future implementation. The exact real-pilot input scope and private output/retention boundary remain unresolved. No actual Kimbers Kreations ingestion is authorized by this document.
 
-This repository is the documentation-first home of the ACMP protocol,
-architecture, future implementation, tests, configuration, storage
-conventions, tooling, and migrations.
-
-```text
-docs/          Architecture, specifications, decisions, and future schemas
-src/           Future implementation source
-tests/         Future verification and conformance tests
-storage/       Future local-first storage workspace
-configs/       Future non-secret configuration
-scripts/       Documentation generation and future repository tools
-migrations/    Future ACMP storage or protocol migrations
-```
-
-The architecture and shared prose Data Schema Specification are approved. Machine schemas and implementation are not established.
-
-## Documentation Index
+## Repository guide
 
 - [Documentation index](docs/README.md)
-- [System Architecture](docs/architecture/ACMP_System_Architecture.md)
-- [Technical Architecture](docs/architecture/ACMP_Technical_Architecture.md)
+- [System architecture](docs/architecture/ACMP_System_Architecture.md)
+- [Technical architecture](docs/architecture/ACMP_Technical_Architecture.md)
 - [Protocol](docs/specifications/01_protocol.md)
-- [Ingestion](docs/specifications/02_ingestion.md)
-- [Extraction](docs/specifications/03_extraction.md)
-- [Verification](docs/specifications/04_verification.md)
-- [Knowledge Model](docs/specifications/05_knowledge_model.md)
-- [Automation](docs/specifications/06_automation.md)
-- [Reference](docs/specifications/07_reference.md)
+- [Shared data contract](docs/specifications/data_schema.md)
 - [Roadmap](docs/specifications/08_roadmap.md)
-- [Packaging](docs/specifications/packaging.md)
-- [Architecture decisions](docs/README.md#architecture-decisions)
-- [ADR-0008: ACMP–KGI Responsibility Boundary](docs/architecture/decisions/ADR-0008-acmp-kgi-responsibility-boundary.md)
+- [Historical decisions, approvals and plans](docs/history/README.md)
+- [Project status](PROJECT_STATUS.md)
+- `extracted_chats/`: preserved historical conversations and raw archives.
+- `scripts/bootstrap_acmp_docs.py`: deterministic managed-document generator.
+- `docs/schemas/`, runtime source and tests: future work, not established.
 
-## Current Development Status
+## Current status
 
-**Architecture decision baseline accepted. Implementation and normative data
-schemas are not yet established.**
+Conceptual architecture and eight original ADRs are integrated. Approved schema decisions and prose, historical evidence and implementation planning have been recovered on an isolated branch. ADR-0009 and generator changes are proposed for integration review. Machine schemas, subsystem-specific contracts, conformance fixtures and runtime implementation remain gated. Version 0.1.0 is unchanged.
 
-Version `0.1.0` remains the repository version because no approved versioning
-rule requires a change for this documentation baseline.
-
-## Recovered design baseline
-
-- [Shared Data Schema Specification](docs/specifications/data_schema.md)
-- [ADR-0009 adoption](docs/architecture/decisions/ADR-0009-shared-data-schema-baseline.md)
-- [Historical decision and planning evidence](docs/history/README.md)
+Run `python3 scripts/bootstrap_acmp_docs.py --check` to verify managed documentation. The recovery review has not executed this check.
