@@ -22,13 +22,7 @@ functionality.
 
 ### Data Schema Specification
 
-Create, review, and approve the shared Data Schema Specification before
-implementing functionality that depends on it. The specification must keep
-conceptual descriptions, draft schema proposals, and approved normative
-schemas distinguishable.
-
-This work is required and incomplete. No `docs/schemas/ACMP_Data_Schema.md`
-exists or is implied by this roadmap.
+The [shared prose Data Schema Specification](data_schema.md) was approved on 2026-08-10 following D01–D18 approval. Machine-readable schemas and dependent subsystem contracts remain gated. The accepted minimum ingestion plan selects Python, uv, a pinned Draft 2020-12 validator and offline tag URI identifiers; real pilot scope and retention remain unresolved.
 
 ### Subsystem Contracts
 

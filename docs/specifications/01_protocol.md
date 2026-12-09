@@ -54,8 +54,7 @@ When applicable and available, every shared object contract must identify:
 - references needed to trace transformations and package selection.
 
 Unavailable information remains explicitly unavailable. Protocol does not
-permit invented values or claims of provenance beyond evidence. Precise fields
-and serialization await approved schemas.
+permit invented values or claims of provenance beyond evidence. Shared fields and serialization obligations are defined in the approved prose Data Schema Specification; executable schemas remain pending.
 
 ## Identity and Lifecycle Rules
 
@@ -138,3 +137,4 @@ consumer after handoff.
 - [Reference](07_reference.md)
 - [Roadmap](08_roadmap.md)
 - [Packaging](packaging.md)
+- [Shared Data Schema Specification](data_schema.md)

@@ -152,3 +152,4 @@ approved. Discussion alone does not make a platform a Protocol dependency.
 - [Roadmap](../specifications/08_roadmap.md)
 - [Packaging](../specifications/packaging.md)
 - [Accepted architecture decisions](decisions/ADR-0002-source-preservation-and-lineage.md)
+- [Shared Data Schema Specification](../specifications/data_schema.md)

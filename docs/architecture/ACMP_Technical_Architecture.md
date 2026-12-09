@@ -28,7 +28,7 @@ fields, states, transitions, validation, and processing rules.
 
 Conceptual contracts are not serialized schemas. Functionality depending on a
 shared contract or schema may be implemented only after that contract or
-schema is approved. The required Data Schema Specification remains future work.
+schema is approved. The shared prose Data Schema Specification was owner-approved on 2026-08-10; executable schemas remain future work.
 
 ## Conceptual Records
 
@@ -42,8 +42,7 @@ schema is approved. The required Data Schema Specification remains future work.
 | Workflow execution record | Coordination of ACMP work and gate outcomes without package ownership or inferred KGI acceptance |
 | Consumer Package | Independently requested selected content, manifest, lineage, disclosures, and recorded handoff without receiver acceptance or downstream-use decisions |
 
-Final fields, encodings, persistence, and validation are deferred to approved
-schemas and subsystem specifications.
+Shared fields and interchange obligations are defined by the approved prose contract. Executable validation, persistence and subsystem-specific details remain gated.
 
 ## Provenance Architecture
 
@@ -107,8 +106,8 @@ Before dependent functionality begins:
 3. human approval must be recorded;
 4. limitations and unresolved compatibility questions must remain visible.
 
-The Data Schema Specification is required and incomplete. No file in
-`docs/schemas/` is created by this decision baseline.
+The shared prose specification is complete and approved. No machine schema in
+`docs/schemas/` is created by this adoption.
 
 ## Related Documents
 
@@ -117,3 +116,4 @@ The Data Schema Specification is required and incomplete. No file in
 - [Packaging](../specifications/packaging.md)
 - [Roadmap](../specifications/08_roadmap.md)
 - [Schema Readiness Gate](decisions/ADR-0007-schema-readiness-gate.md)
+- [Shared Data Schema Specification](../specifications/data_schema.md)

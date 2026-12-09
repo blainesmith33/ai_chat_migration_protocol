@@ -41,14 +41,14 @@ future integration is optional and requires a separate approved contract.
 - [ACMP repository README](../README.md)
 - [Version marker](../VERSION)
 
-## Required Future Work
+## Shared Data Contract
 
-### Data Schema Specification
+- [Approved shared prose specification](specifications/data_schema.md)
+- [ADR-0009: Shared Data Schema Baseline](architecture/decisions/ADR-0009-shared-data-schema-baseline.md)
+- [Historical evidence and recovery inventory](history/README.md)
 
-The Data Schema Specification is required future work. Conceptual contracts
-and accepted architecture decisions do not constitute an approved serialized
-schema. No data-schema document is generated, and `docs/schemas/` remains
-reserved until a schema is proposed, reviewed, and approved.
+The shared prose baseline was owner-approved in August 2026. Machine-readable
+schemas, subsystem contracts, conformance fixtures and runtime remain future work.
 
 ## Unmanaged Preserved Draft
 

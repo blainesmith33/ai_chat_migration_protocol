@@ -72,8 +72,7 @@ scripts/       Documentation generation and future repository tools
 migrations/    Future ACMP storage or protocol migrations
 ```
 
-The accepted architecture baseline is documented, but implementation and the
-Data Schema Specification are not complete.
+The architecture and shared prose Data Schema Specification are approved. Machine schemas and implementation are not established.
 
 ## Documentation Index
 
@@ -99,3 +98,9 @@ schemas are not yet established.**
 
 Version `0.1.0` remains the repository version because no approved versioning
 rule requires a change for this documentation baseline.
+
+## Recovered design baseline
+
+- [Shared Data Schema Specification](docs/specifications/data_schema.md)
+- [ADR-0009 adoption](docs/architecture/decisions/ADR-0009-shared-data-schema-baseline.md)
+- [Historical decision and planning evidence](docs/history/README.md)

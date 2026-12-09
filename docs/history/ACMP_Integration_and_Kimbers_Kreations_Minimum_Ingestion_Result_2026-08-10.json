@@ -1,0 +1,161 @@
+{
+  "protocol": "GACP",
+  "receipt_version": "1.0",
+  "operation_id": "acmp-kimbers-ingestion-readiness-planning-2026-08-10",
+  "handoff_id": "acmp-kimbers-ingestion-readiness-planning-2026-08-10",
+  "created_at": "2026-08-11T05:12:53Z",
+  "handoff": {
+    "path": "handoffs/chatgpt/2026-08-10/ACMP_Kimbers_Kreations_Ingestion_Readiness_Planning_Handoff_2026-08-10.md",
+    "containing_commit": "28104540224893fc9ccf573805e44b3916baf3d4"
+  },
+  "status": "PASS",
+  "repositories": [
+    {
+      "name": "blainesmith33/governed_artifact_continuity_protocol",
+      "remote": "https://github.com/blainesmith33/governed_artifact_continuity_protocol.git",
+      "branch": "gacp/acmp-schema-foundation-reconciliation-handoff-20260810",
+      "starting_commit": "28104540224893fc9ccf573805e44b3916baf3d4",
+      "inspected_commit": "28104540224893fc9ccf573805e44b3916baf3d4",
+      "result_commit": "commit-containing-this-receipt",
+      "modified": true
+    },
+    {
+      "name": "blainesmith33/ai_chat_migration_protocol",
+      "remote": "https://github.com/blainesmith33/ai_chat_migration_protocol.git",
+      "branch": "main",
+      "verified_remote_commit": "884fa19c0ee5dec0ee9cb876d2e1fb3ec3d6f032",
+      "inspected_commit": "884fa19c0ee5dec0ee9cb876d2e1fb3ec3d6f032",
+      "ahead_behind": "0/0",
+      "inspection_mode": "read-only tracked authority plus generator list/check",
+      "modified": false
+    },
+    {
+      "name": "kimbers7076/kimbers_kreations",
+      "remote": "git@github.com:kimbers7076/kimbers_kreations.git",
+      "branch": "main",
+      "remote_default_branch": "main",
+      "verified_remote_commit": "40257b66ab1639f1e577b30f2e6a226ff4036ee7",
+      "inspected_commit": "40257b66ab1639f1e577b30f2e6a226ff4036ee7",
+      "ahead_behind": "0/0",
+      "inspection_mode": "read-only tracked governance and Git tree",
+      "modified": false
+    }
+  ],
+  "published_results": [
+    {
+      "path": "handoffs/codex/2026-08-10/ACMP_Integration_and_Kimbers_Kreations_Minimum_Ingestion_Plan_2026-08-10.md",
+      "change": "added",
+      "sha256": "35e04a1d8e9551a9af1471ba84ed641802337ccfbc27565bcdea907e19772de4",
+      "bytes": 40162,
+      "lines": 525
+    },
+    {
+      "path": "handoffs/codex/2026-08-10/ACMP_Integration_and_Kimbers_Kreations_Minimum_Ingestion_Result_2026-08-10.json",
+      "change": "added-in-containing-commit",
+      "hash_and_size_evidence": "Git blob and full-file metrics are verified externally during publication; embedding a full-file digest here would be self-referential."
+    }
+  ],
+  "checks": [
+    {
+      "name": "gacp-authority-chain",
+      "status": "PASS",
+      "evidence": "AGENTS.md, the file-first workflow, the governing handoff, both readiness artifacts, both approved schema-foundation artifacts, and both approval records were read and verified from Git."
+    },
+    {
+      "name": "approved-artifact-identity",
+      "status": "PASS",
+      "evidence": "The approved shared specification is 40439 bytes, 665 lines, and SHA-256 3a40d2cb3057943a5f3b37154a494c48b7c385abe55fb2695c58440c17fc1279; the reconciled D01-D18 proposal is 28905 bytes, 269 lines, and SHA-256 12ae708951d8f50181e0964efc1048eac0224626cbd2ffa3534744325d588ba6."
+    },
+    {
+      "name": "acmp-baseline-and-authority",
+      "status": "PASS",
+      "evidence": "Fresh origin/main and local main matched the expected commit; all 21 generator-managed documents and applicable repository authority were read."
+    },
+    {
+      "name": "acmp-generator-check",
+      "status": "PASS",
+      "evidence": "The generator listed 21 managed paths and check mode reported 21 matching, zero missing, zero drifted, and zero written."
+    },
+    {
+      "name": "kimbers-kreations-baseline-and-tree",
+      "status": "PASS",
+      "evidence": "Remote default main, remote/local commit identity, governance, and the full 32-entry committed tree were verified; no worktree or nested checkout content was treated as authority."
+    },
+    {
+      "name": "kimbers-kreations-pilot-evidence",
+      "status": "PASS",
+      "evidence": "The three recommended candidate paths were verified by Git path, blob, byte count, and SHA-256 without performing ingestion or publishing their contents."
+    },
+    {
+      "name": "planning-completeness",
+      "status": "PASS",
+      "evidence": "The plan defines the exact prose integration scope, minimum Source Artifact implementation, conformance boundary, sensitive-data controls, unresolved decisions, next authorization, and explicit non-actions."
+    },
+    {
+      "name": "target-repository-read-only-scope",
+      "status": "PASS",
+      "evidence": "ACMP and Kimbers Kreations files, indexes, branches, commits, and remotes were not changed."
+    },
+    {
+      "name": "public-safety",
+      "status": "PASS",
+      "evidence": "The result contains no credentials, raw private business content, personal/customer data, matched secret values, or local absolute paths."
+    },
+    {
+      "name": "gacp-result-scope-and-publication",
+      "status": "PASS",
+      "evidence": "Exactly the two authorized new result paths are validated, staged, committed, normally fast-forward pushed, and verified in the containing-commit publication sequence."
+    }
+  ],
+  "changed_files": {
+    "blainesmith33/governed_artifact_continuity_protocol": [
+      "handoffs/codex/2026-08-10/ACMP_Integration_and_Kimbers_Kreations_Minimum_Ingestion_Plan_2026-08-10.md",
+      "handoffs/codex/2026-08-10/ACMP_Integration_and_Kimbers_Kreations_Minimum_Ingestion_Result_2026-08-10.json"
+    ],
+    "blainesmith33/ai_chat_migration_protocol": [],
+    "kimbers7076/kimbers_kreations": []
+  },
+  "exceptions": [],
+  "unresolved_decisions": [
+    {
+      "id": "U1",
+      "decision": "Implementation language and JSON Schema validator toolchain",
+      "recommended_default": "Python package with uv lock and a pinned Draft 2020-12 validator",
+      "blocks": "minimum-ingestion code implementation"
+    },
+    {
+      "id": "U2",
+      "decision": "Canonical stable absolute schema-ID namespace",
+      "recommended_default": "owner-controlled HTTPS namespace if durable control is confirmed; otherwise an owner-approved tag URI namespace",
+      "blocks": "machine-schema publication"
+    },
+    {
+      "id": "U3",
+      "decision": "Exact real-pilot Kimbers Kreations input scope",
+      "recommended_default": "the exact three-file allowlist in the plan",
+      "blocks": "real pilot ingestion only"
+    },
+    {
+      "id": "U4",
+      "decision": "Private output store and retention boundary",
+      "recommended_default": "an owner-designated private governed store outside all three repositories",
+      "blocks": "real pilot ingestion only"
+    }
+  ],
+  "readiness": {
+    "acmp_integration_ready_for_owner_authorization": true,
+    "minimum_ingestion_implementation_ready_for_owner_authorization": true,
+    "minimum_ingestion_authorization_requires_u1_and_u2_selection": true,
+    "pilot_ingestion_ready_for_execution": false
+  },
+  "no_ingestion_performed": true,
+  "scope_confirmation": {
+    "acmp_modified": false,
+    "kimbers_kreations_modified": false,
+    "gacp_main_modified": false,
+    "branches_merged_rebased_deleted_or_force_pushed": false,
+    "machine_schemas_or_ingestion_software_created": false,
+    "raw_private_material_published": false
+  },
+  "next_gate": "ChatGPT independent review and owner authorization of the exact ACMP prose-integration scope plus selection of U1 and U2; the real Kimbers Kreations pilot remains separately gated on U3, U4, and accepted implementation."
+}
